@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Wellness Global - AI-Powered Health & Wellness | SDG 3</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+            color: #1e293b;
+            line-height: 1.4;
+        }
+
+        .header {
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .logo h1 {
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo p {
+            font-size: 0.65rem;
+            color: #64748b;
+        }
+
+        .ai-badge {
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+            color: white;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.65rem;
+            font-weight: bold;
+        }
+
+        .currency-converter {
+            background: #f1f5f9;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+        }
+
+        .currency-converter select {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-nav {
+            background: #f1f5f9;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .btn-nav:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .btn-ai {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 1rem auto;
+            padding: 0 1rem;
+        }
+
+        .ai-section {
+            background: linear-gradient(135deg, #1e1b4b 0%, #311042 100%);
+            border-radius: 16px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #8b5cf6;
+        }
+
+        .ai-section h3 {
+            color: #c084fc;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .ai-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .ai-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .ai-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #ecfdf5 0%, #ccfbf1 100%);
+            border-radius: 16px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .stats-dashboard {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 0.8rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .stat-number {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #0f766e;
+        }
+
+        .search-section {
+            background: white;
+            border-radius: 16px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.8rem;
+        }
+
+        .search-grid input, .search-grid select {
+            padding: 0.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+
+        .providers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .premium-card {
+            border: 1px solid #f59e0b;
+            position: relative;
+        }
+
+        .premium-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            padding: 0.1rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.6rem;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+            color: white;
+            padding: 0.6rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .skill-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 0.1rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+        }
+
+        .card-body {
+            padding: 0.8rem;
+        }
+
+        .price {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #0f766e;
+            margin: 0.5rem 0;
+        }
+
+        .btn-book, .btn-contact {
+            width: 100%;
+            padding: 0.4rem;
+            margin-top: 0.3rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-book {
+            background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+            color: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 90%;
+            padding: 1.2rem;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .form-group {
+            margin-bottom: 0.8rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.2rem;
+            font-size: 0.8rem;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+
+        .register-section {
+            background: white;
+            border-radius: 16px;
+            padding: 1rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .success-message {
+            background: #10b981;
+            color: white;
+            padding: 0.6rem;
+            border-radius: 10px;
+            text-align: center;
+            position: fixed;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            font-size: 0.8rem;
+            min-width: 250px;
+        }
+
+        .chat-container {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+        }
+
+        .chat-message {
+            margin-bottom: 0.5rem;
+            padding: 0.4rem;
+            border-radius: 10px;
+            font-size: 0.75rem;
+        }
+
+        .user-message {
+            background: #e0e7ff;
+            text-align: right;
+        }
+
+        .ai-message {
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            color: white;
+            font-size: 0.7rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .stats-dashboard {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-content">
+        <div class="logo">
+            <h1>💚 Wellness Global</h1>
+            <p>AI-Powered Health & Wellness</p>
+        </div>
+        <div class="ai-badge">🤖 AI-Powered Platform</div>
+        <div class="currency-converter">
+            <span>💱</span>
+            <select id="currencySelector" onchange="changeCurrency()">
+                <option value="USD">USD $</option>
+                <option value="UGX">UGX USh</option>
+                <option value="KES">KES KSh</option>
+                <option value="NGN">NGN ₦</option>
+                <option value="GBP">GBP £</option>
+                <option value="EUR">EUR €</option>
+                <option value="INR">INR ₹</option>
+            </select>
+        </div>
+        <div class="nav-buttons">
+            <button class="btn-nav" onclick="showTab('find')">🔍 Find</button>
+            <button class="btn-nav" onclick="showTab('ai')">🤖 AI Wellness</button>
+            <button class="btn-nav" onclick="showTab('register')">📝 Join</button>
+            <button class="btn-nav" onclick="showTab('earnings')">💰 Earnings</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <div class="hero-section">
+        <h2>💚 AI-Powered Wellness Journey</h2>
+        <p>Personalized recommendations • Mental health assessment • Smart matching</p>
+    </div>
+
+    <div class="stats-dashboard">
+        <div class="stat-card"><div class="stat-number" id="totalProviders">0</div><p>Wellness Experts</p></div>
+        <div class="stat-card"><div class="stat-number" id="totalSessions">0</div><p>Sessions</p></div>
+        <div class="stat-card"><div class="stat-number" id="totalUsers">0</div><p>Members</p></div>
+        <div class="stat-card"><div class="stat-number" id="subsidyFund">$0</div><p>Community Fund</p></div>
+    </div>
+
+    <!-- AI SECTION -->
+    <div id="aiSection">
+        <div class="ai-section">
+            <h3>🤖 AI Wellness Assistant</h3>
+            <p style="font-size: 0.75rem; color: #cbd5e1; margin-bottom: 0.5rem;">Tell me how you're feeling, and I'll recommend the right wellness professional</p>
+            <div class="search-grid" style="margin-bottom: 0.5rem;">
+                <input type="text" id="aiQuery" placeholder="e.g., I've been feeling anxious lately, I need help with stress, I want to improve my diet...">
+                <button class="btn-ai" onclick="runAIAssessment()">🔮 AI Analyze & Match</button>
+            </div>
+            <div id="aiResult" style="display: none; margin-top: 0.5rem;"></div>
+        </div>
+
+        <div class="ai-section">
+            <h3>🧠 AI Mental Health Assessment</h3>
+            <p style="font-size: 0.75rem; color: #cbd5e1; margin-bottom: 0.5rem;">Quick anonymous assessment to understand your wellbeing</p>
+            <div class="ai-grid">
+                <div class="ai-card" onclick="runMentalHealthAssessment()">
+                    <div style="font-size: 1.2rem;">📊</div>
+                    <div style="font-weight: bold;">Take Assessment</div>
+                    <div style="font-size: 0.7rem;">5 min • Anonymous</div>
+                </div>
+                <div class="ai-card" onclick="showWellnessChatbot()">
+                    <div style="font-size: 1.2rem;">💬</div>
+                    <div style="font-weight: bold;">AI Wellness Chat</div>
+                    <div style="font-size: 0.7rem;">24/7 support</div>
+                </div>
+                <div class="ai-card" onclick="getPersonalizedRecommendations()">
+                    <div style="font-size: 1.2rem;">🎯</div>
+                    <div style="font-weight: bold;">Personalized Picks</div>
+                    <div style="font-size: 0.7rem;">AI recommends</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FIND SECTION -->
+    <div id="findSection" style="display: none;">
+        <div class="search-section">
+            <div class="search-grid">
+                <input type="text" id="searchInput" placeholder="Search by name or service...">
+                <select id="serviceFilter">
+                    <option value="all">All Services</option>
+                    <option value="Mental Health">🧠 Mental Health</option>
+                    <option value="Nutrition">🥗 Nutrition</option>
+                    <option value="Yoga">🧘 Yoga</option>
+                    <option value="Life Coaching">⭐ Life Coaching</option>
+                </select>
+                <select id="countryFilter">
+                    <option value="all">All Countries</option>
+                </select>
+                <button class="btn-primary" onclick="searchProviders()">Search</button>
+            </div>
+        </div>
+        <div id="providersGrid" class="providers-grid"></div>
+    </div>
+
+    <!-- REGISTER SECTION -->
+    <div id="registerSection" style="display: none;">
+        <div class="register-section">
+            <h3 style="margin-bottom: 1rem;">✨ Join as Wellness Pro</h3>
+            <div class="form-grid">
+                <div>
+                    <h4>Create Account</h4>
+                    <form id="registrationForm">
+                        <div class="form-group"><label>Name</label><input type="text" id="regFullName" required></div>
+                        <div class="form-group"><label>Email</label><input type="email" id="regEmail" required></div>
+                        <div class="form-group"><label>Phone</label><input type="tel" id="regPhone" required></div>
+                        <div class="form-group"><label>Country</label><select id="regCountry" class="country-select"></select></div>
+                        <div class="form-group"><label>Password</label><input type="password" id="regPassword" required></div>
+                        <button type="submit" class="btn-primary">Register</button>
+                    </form>
+                </div>
+                <div id="advertiseCard">
+                    <h4>List Your Service</h4>
+                    <div id="advertiseWarning" style="background:#fef3c7; padding:0.5rem; border-radius:10px; margin-bottom:0.5rem; font-size:0.75rem;">⚠️ Register first</div>
+                    <form id="advertiseForm" style="pointer-events:none; opacity:0.6;">
+                        <div class="form-group"><select id="adService"><option>Mental Health</option><option>Nutrition</option><option>Yoga</option></select></div>
+                        <div class="form-group"><select id="adCountry" class="country-select" disabled></select></div>
+                        <div class="form-group"><input type="text" id="adCity" placeholder="City" disabled></div>
+                        <div class="form-group"><input type="number" id="adRate" placeholder="Rate (USD)" disabled></div>
+                        <div class="form-group"><input type="text" id="adCredentials" placeholder="Credentials" disabled></div>
+                        <button type="submit" class="btn-premium" disabled>Publish</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EARNINGS SECTION -->
+    <div id="earningsSection" style="display: none;">
+        <div class="register-section">
+            <h3>💰 My Earnings</h3>
+            <div class="stats-dashboard" style="margin-top: 0.5rem;">
+                <div class="stat-card"><div class="stat-number" id="totalEarnings">$0</div><p>Total</p></div>
+                <div class="stat-card"><div class="stat-number" id="totalSessionsCount">0</div><p>Sessions</p></div>
+            </div>
+            <div style="margin-top: 1rem;">
+                <h4>Withdraw</h4>
+                <div class="form-group"><input type="number" id="withdrawAmount" placeholder="Amount (USD)"></div>
+                <div class="form-group"><select id="withdrawMethod"><option>MTN MoMo</option><option>Airtel Money</option><option>PayPal</option></select></div>
+                <div class="form-group"><input type="text" id="withdrawAccount" placeholder="Phone/Email"></div>
+                <button class="btn-primary" onclick="requestWithdrawal()">Withdraw</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot Modal -->
+    <div id="chatbotModal" class="modal">
+        <div class="modal-content">
+            <span style="float: right; font-size: 1.2rem; cursor: pointer;" onclick="closeChatbot()">&times;</span>
+            <h3>🤖 AI Wellness Chat</h3>
+            <div id="chatMessages" class="chat-container">
+                <div class="chat-message ai-message">Hello! I'm your AI wellness assistant. How are you feeling today? 💚</div>
+            </div>
+            <div class="form-group">
+                <input type="text" id="chatInput" placeholder="Type your message..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+            </div>
+            <button class="btn-ai" onclick="sendChatMessage()" style="width:100%;">Send</button>
+        </div>
+    </div>
+
+    <!-- Assessment Modal -->
+    <div id="assessmentModal" class="modal">
+        <div class="modal-content">
+            <span style="float: right; font-size: 1.2rem; cursor: pointer;" onclick="closeAssessment()">&times;</span>
+            <h3>🧠 Mental Health Assessment</h3>
+            <div id="assessmentQuestions">
+                <div class="form-group"><label>1. How often do you feel overwhelmed?</label><select id="q1"><option>Never</option><option>Rarely</option><option>Sometimes</option><option>Often</option><option>Always</option></select></div>
+                <div class="form-group"><label>2. How is your sleep quality?</label><select id="q2"><option>Excellent</option><option>Good</option><option>Fair</option><option>Poor</option><option>Very Poor</option></select></div>
+                <div class="form-group"><label>3. How often do you feel anxious?</label><select id="q3"><option>Never</option><option>Rarely</option><option>Sometimes</option><option>Often</option><option>Always</option></select></div>
+                <div class="form-group"><label>4. How would you rate your energy levels?</label><select id="q4"><option>Very High</option><option>High</option><option>Moderate</option><option>Low</option><option>Very Low</option></select></div>
+                <div class="form-group"><label>5. How satisfied are you with your work/life balance?</label><select id="q5"><option>Very Satisfied</option><option>Satisfied</option><option>Neutral</option><option>Dissatisfied</option><option>Very Dissatisfied</option></select></div>
+                <button class="btn-primary" onclick="submitAssessment()">Submit Assessment</button>
+            </div>
+            <div id="assessmentResult" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span style="float: right; font-size: 1.2rem; cursor: pointer;" onclick="closeBookingModal()">&times;</span>
+            <h3 id="bookProviderName"></h3>
+            <div id="bookingForm">
+                <div class="form-group"><label>Phone (WhatsApp)</label><input type="tel" id="customerPhone" placeholder="+1234567890"></div>
+                <div class="form-group"><label>Your Name</label><input type="text" id="customerName" placeholder="Enter name"></div>
+                <button class="btn-primary" onclick="processBooking()">Book Session ($5 deposit)</button>
+            </div>
+            <div id="paymentProcessing" style="display: none; text-align: center; padding: 1rem;">
+                <div style="border: 3px solid #e2e8f0; border-top: 3px solid #0f766e; border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; margin: 0 auto;"></div>
+                <p style="margin-top: 0.5rem;">Processing...</p>
+            </div>
+            <div id="paymentSuccess" style="display: none; text-align: center;">
+                <div style="font-size: 2rem;">✅</div>
+                <h4>Booked!</h4>
+                <p id="successMsg"></p>
+                <button class="btn-primary" onclick="closeBookingModal()">Close</button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>💚 Wellness Global • AI-Powered • 30+ Services • 150+ Countries</p>
+</footer>
+
+<script>
+    // Currency System
+    const countriesWithCurrencies = [
+        { name: "Uganda", flag: "🇺🇬", currency: "UGX", symbol: "USh", rate: 3800 },
+        { name: "Kenya", flag: "🇰🇪", currency: "KES", symbol: "KSh", rate: 135 },
+        { name: "Nigeria", flag: "🇳🇬", currency: "NGN", symbol: "₦", rate: 1550 },
+        { name: "South Africa", flag: "🇿🇦", currency: "ZAR", symbol: "R", rate: 18.5 },
+        { name: "India", flag: "🇮🇳", currency: "INR", symbol: "₹", rate: 84 },
+        { name: "UK", flag: "🇬🇧", currency: "GBP", symbol: "£", rate: 0.79 },
+        { name: "USA", flag: "🇺🇸", currency: "USD", symbol: "$", rate: 1 }
+    ];
+
+    let currentCurrency = 'USD';
+    let currentSymbol = '$';
+    let currentRate = 1;
+
+    function formatPrice(usdAmount) {
+        const converted = usdAmount * currentRate;
+        if (currentCurrency === 'UGX' || currentCurrency === 'KES' || currentCurrency === 'NGN') {
+            return `${currentSymbol} ${Math.round(converted).toLocaleString()}`;
+        }
+        return `${currentSymbol} ${converted.toFixed(2)}`;
+    }
+
+    function changeCurrency() {
+        const selected = document.getElementById('currencySelector').value;
+        const currencyData = countriesWithCurrencies.find(c => c.currency === selected);
+        if (currencyData) {
+            currentCurrency = currencyData.currency;
+            currentSymbol = currencyData.symbol;
+            currentRate = currencyData.rate;
+        }
+        searchProviders();
+        updateStats();
+        showMessage(`Currency changed to ${currentCurrency}`, 'success');
+    }
+
+    // Data
+    let users = JSON.parse(localStorage.getItem('wg_ai_users')) || [];
+    let providers = JSON.parse(localStorage.getItem('wg_ai_providers')) || [];
+    let bookings = JSON.parse(localStorage.getItem('wg_ai_bookings')) || [];
+    let subsidyFund = JSON.parse(localStorage.getItem('wg_ai_subsidy')) || 0;
+    let currentUser = JSON.parse(localStorage.getItem('wg_ai_user')) || null;
+    let selectedProvider = null;
+
+    if (providers.length === 0) {
+        providers = [
+            { id: 1, name: "Dr. Sarah N.", service: "Mental Health", rate: 45, country: "Uganda", city: "Kampala", rating: 4.9, sessions: 245, premium: true },
+            { id: 2, name: "John M.", service: "Yoga", rate: 30, country: "Uganda", city: "Kampala", rating: 4.8, sessions: 167, premium: false },
+            { id: 3, name: "Dr. Priya P.", service: "Nutrition", rate: 55, country: "India", city: "Mumbai", rating: 4.9, sessions: 312, premium: true },
+            { id: 4, name: "James M.", service: "Life Coaching", rate: 40, country: "Kenya", city: "Nairobi", rating: 4.8, sessions: 89, premium: false },
+            { id: 5, name: "Dr. Emily C.", service: "Mental Health", rate: 70, country: "USA", city: "New York", rating: 4.9, sessions: 567, premium: true },
+        ];
+        saveData();
+    }
+
+    function saveData() {
+        localStorage.setItem('wg_ai_users', JSON.stringify(users));
+        localStorage.setItem('wg_ai_providers', JSON.stringify(providers));
+        localStorage.setItem('wg_ai_bookings', JSON.stringify(bookings));
+        localStorage.setItem('wg_ai_subsidy', subsidyFund);
+        if (currentUser) localStorage.setItem('wg_ai_user', JSON.stringify(currentUser));
+        updateStats();
+    }
+
+    function updateStats() {
+        document.getElementById('totalProviders').innerText = providers.length;
+        document.getElementById('totalSessions').innerText = bookings.length;
+        document.getElementById('totalUsers').innerText = users.length;
+        document.getElementById('subsidyFund').innerHTML = formatPrice(subsidyFund);
+    }
+
+    // ============ AI FEATURES ============
+    function runAIAssessment() {
+        const query = document.getElementById('aiQuery').value.toLowerCase();
+        if (!query) { showMessage("Please describe how you're feeling", 'error'); return; }
+        
+        document.getElementById('aiResult').style.display = 'block';
+        document.getElementById('aiResult').innerHTML = '<div style="text-align:center;"><div class="spinner" style="border:2px solid #e2e8f0; border-top:2px solid #8b5cf6; border-radius:50%; width:20px; height:20px; animation:spin 1s linear infinite; display:inline-block;"></div> AI analyzing...</div>';
+        
+        setTimeout(() => {
+            let matchedService = null;
+            let confidence = 85;
+            let recommendation = "";
+            
+            if (query.includes('anxious') || query.includes('stress') || query.includes('overwhelm') || query.includes('worry')) {
+                matchedService = "Mental Health";
+                recommendation = "Based on your description, you may benefit from speaking with a mental health counselor. They can provide coping strategies for anxiety and stress.";
+                confidence = 92;
+            } else if (query.includes('diet') || query.includes('food') || query.includes('weight') || query.includes('nutrition')) {
+                matchedService = "Nutrition";
+                recommendation = "A nutritionist can help you create a personalized eating plan that works for your lifestyle and health goals.";
+                confidence = 88;
+            } else if (query.includes('tired') || query.includes('energy') || query.includes('sleep')) {
+                matchedService = "Wellness Coaching";
+                recommendation = "Consider working with a wellness coach to improve your sleep hygiene and daily energy levels.";
+                confidence = 85;
+            } else if (query.includes('yoga') || query.includes('meditation') || query.includes('relax')) {
+                matchedService = "Yoga";
+                recommendation = "Yoga and meditation can help reduce stress and improve overall wellbeing.";
+                confidence = 90;
+            } else {
+                matchedService = "Mental Health";
+                recommendation = "A mental health professional can provide general wellness support and help you explore your concerns further.";
+                confidence = 75;
+            }
+            
+            const matchedProviders = providers.filter(p => p.service === matchedService).slice(0, 3);
+            
+            document.getElementById('aiResult').innerHTML = `
+                <div style="background: #8b5cf620; padding: 0.8rem; border-radius: 12px;">
+                    <strong>🤖 AI Assessment:</strong> ${recommendation}<br>
+                    <strong>🎯 Match Confidence:</strong> ${confidence}%<br><br>
+                    <strong>👨‍⚕️ Recommended Providers:</strong><br>
+                    ${matchedProviders.map(p => `• ${p.name} (${p.service}) - ${formatPrice(p.rate)}/session - ⭐ ${p.rating}`).join('<br>')}
+                    <br><br>
+                    <button class="btn-primary" onclick="document.getElementById('serviceFilter').value='${matchedService}';searchProviders();showTab('find');">View All ${matchedService} Providers →</button>
+                </div>
+            `;
+            showMessage(`AI found ${matchedProviders.length} providers for you!`, 'success');
+        }, 1500);
+    }
+
+    function runMentalHealthAssessment() {
+        document.getElementById('assessmentModal').style.display = 'flex';
+        document.getElementById('assessmentQuestions').style.display = 'block';
+        document.getElementById('assessmentResult').style.display = 'none';
+    }
+
+    function submitAssessment() {
+        const q1 = document.getElementById('q1').value;
+        const q2 = document.getElementById('q2').value;
+        const q3 = document.getElementById('q3').value;
+        const q4 = document.getElementById('q4').value;
+        const q5 = document.getElementById('q5').value;
+        
+        let score = 0;
+        const weights = { 'Never':5, 'Rarely':4, 'Sometimes':3, 'Often':2, 'Always':1,
+                          'Excellent':5, 'Good':4, 'Fair':3, 'Poor':2, 'Very Poor':1,
+                          'Very High':5, 'High':4, 'Moderate':3, 'Low':2, 'Very Low':1,
+                          'Very Satisfied':5, 'Satisfied':4, 'Neutral':3, 'Dissatisfied':2, 'Very Dissatisfied':1 };
+        
+        score += weights[q1] || 3;
+        score += weights[q2] || 3;
+        score += weights[q3] || 3;
+        score += weights[q4] || 3;
+        score += weights[q5] || 3;
+        
+        let result = "";
+        let recommendation = "";
+        if (score >= 20) {
+            result = "🌟 Excellent Wellbeing";
+            recommendation = "You're doing great! Continue your wellness practices and consider sharing what works for you with others.";
+        } else if (score >= 15) {
+            result = "👍 Good Wellbeing";
+            recommendation = "You're on the right track! Consider a wellness coach to help you reach your full potential.";
+        } else if (score >= 10) {
+            result = "⚠️ Moderate Concerns";
+            recommendation = "You may benefit from speaking with a mental health professional. Many people find counseling helpful during challenging times.";
+        } else {
+            result = "🆘 Needs Attention";
+            recommendation = "We strongly recommend reaching out to a mental health professional. You don't have to go through this alone.";
+        }
+        
+        document.getElementById('assessmentQuestions').style.display = 'none';
+        document.getElementById('assessmentResult').style.display = 'block';
+        document.getElementById('assessmentResult').innerHTML = `
+            <div style="text-align:center; padding:1rem;">
+                <div style="font-size:2rem;">📊</div>
+                <h4>Your Wellness Score: ${score}/25</h4>
+                <h3>${result}</h3>
+                <p>${recommendation}</p>
+                <button class="btn-primary" onclick="closeAssessment(); showTab('find');" style="margin-top:1rem;">Find a Provider →</button>
+            </div>
+        `;
+    }
+
+    function showWellnessChatbot() {
+        document.getElementById('chatbotModal').style.display = 'flex';
+        document.getElementById('chatMessages').innerHTML = '<div class="chat-message ai-message">Hello! I\'m your AI wellness assistant. How are you feeling today? 💚</div>';
+    }
+
+    function closeChatbot() { document.getElementById('chatbotModal').style.display = 'none'; }
+    function closeAssessment() { document.getElementById('assessmentModal').style.display = 'none'; }
+
+    function sendChatMessage() {
+        const input = document.getElementById('chatInput');
+        const message = input.value.trim();
+        if (!message) return;
+        
+        const chatDiv = document.getElementById('chatMessages');
+        chatDiv.innerHTML += `<div class="chat-message user-message">${message}</div>`;
+        input.value = '';
+        
+        setTimeout(() => {
+            let response = "";
+            const lowerMsg = message.toLowerCase();
+            if (lowerMsg.includes('anxious') || lowerMsg.includes('stress')) {
+                response = "I hear that you're feeling anxious. That's completely valid. Would you like to talk about some breathing exercises that might help, or would you prefer to be connected with a mental health professional?";
+            } else if (lowerMsg.includes('sad') || lowerMsg.includes('depressed')) {
+                response = "I'm sorry you're feeling this way. You're not alone. Would you like me to recommend some wellness providers who specialize in mood support?";
+            } else if (lowerMsg.includes('sleep')) {
+                response = "Good sleep is essential for wellness. Would you like some tips for better sleep hygiene?";
+            } else {
+                response = "Thank you for sharing. I'm here to support you. Would you like to explore some wellness resources or find a professional to talk to?";
+            }
+            chatDiv.innerHTML += `<div class="chat-message ai-message">${response}</div>`;
+            chatDiv.scrollTop = chatDiv.scrollHeight;
+        }, 500);
+    }
+
+    function getPersonalizedRecommendations() {
+        const recommended = providers.filter(p => p.premium).slice(0, 4);
+        let msg = "🎯 AI Personalized Recommendations:\n\n";
+        recommended.forEach(p => {
+            msg += `• ${p.name} - ${p.service} (${formatPrice(p.rate)}/session) - ⭐ ${p.rating}\n`;
+        });
+        msg += "\nWould you like to book a session with any of these providers?";
+        showMessage(msg, 'success');
+        setTimeout(() => showTab('find'), 2000);
+    }
+
+    function searchProviders() {
+        const search = document.getElementById('searchInput').value.toLowerCase();
+        const service = document.getElementById('serviceFilter').value;
+        const country = document.getElementById('countryFilter').value;
+        let filtered = providers.filter(p => {
+            if (service !== 'all' && p.service !== service) return false;
+            if (country !== 'all' && p.country !== country) return false;
+            if (search && !p.name.toLowerCase().includes(search) && !p.service.toLowerCase().includes(search)) return false;
+            return true;
+        });
+        
+        document.getElementById('providersGrid').innerHTML = filtered.map(p => {
+            const flag = countriesWithCurrencies.find(c => c.name === p.country)?.flag || '🌍';
+            return `
+            <div class="card ${p.premium ? 'premium-card' : ''}">
+                ${p.premium ? '<div class="premium-badge">⭐ PRO</div>' : ''}
+                <div class="card-header"><span>⭐ ${p.rating}</span><span class="skill-badge">${p.service}</span></div>
+                <div class="card-body">
+                    <div class="provider-name">${p.name}</div>
+                    <div class="provider-location">${flag} ${p.country}, ${p.city}</div>
+                    <div class="price">💰 ${formatPrice(p.rate)}/session</div>
+                    <button class="btn-book" onclick="openBooking(${p.id})">📅 Book</button>
+                </div>
+            </div>
+        `}).join('');
+    }
+
+    function openBooking(id) {
+        if (!currentUser) { showMessage('Please register first!', 'error'); showTab('register'); return; }
+        selectedProvider = providers.find(p => p.id === id);
+        document.getElementById('bookProviderName').innerHTML = `${selectedProvider.name} - ${formatPrice(selectedProvider.rate)}/session`;
+        document.getElementById('bookingModal').style.display = 'flex';
+        document.getElementById('bookingForm').style.display = 'block';
+        document.getElementById('paymentProcessing').style.display = 'none';
+        document.getElementById('paymentSuccess').style.display = 'none';
+    }
+
+    function closeBookingModal() { document.getElementById('bookingModal').style.display = 'none'; }
+
+    function processBooking() {
+        const phone = document.getElementById('customerPhone').value;
+        const name = document.getElementById('customerName').value;
+        if (!phone || phone.length < 8) { showMessage('Enter valid contact', 'error'); return; }
+        if (!name) { showMessage('Enter your name', 'error'); return; }
+
+        document.getElementById('bookingForm').style.display = 'none';
+        document.getElementById('paymentProcessing').style.display = 'block';
+
+        setTimeout(() => {
+            const fee = selectedProvider.rate * 0.2;
+            bookings.push({ id: Date.now(), provider: selectedProvider.name, amount: selectedProvider.rate, fee: fee });
+            subsidyFund += fee;
+            saveData();
+
+            document.getElementById('paymentProcessing').style.display = 'none';
+            document.getElementById('paymentSuccess').style.display = 'block';
+            document.getElementById('successMsg').innerHTML = `✅ Booked ${selectedProvider.name}!<br>💰 ${formatPrice(selectedProvider.rate)}<br>💚 Community fund: ${formatPrice(fee)}`;
+        }, 1500);
+    }
+
+    function requestWithdrawal() { showMessage(`✅ Withdrawal requested!`, 'success'); }
+
+    document.getElementById('registrationForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        currentUser = { name: document.getElementById('regFullName').value, email: document.getElementById('regEmail').value };
+        users.push(currentUser);
+        saveData();
+        showMessage(`✅ Welcome ${currentUser.name}!`, 'success');
+        setTimeout(() => {
+            document.getElementById('advertiseCard').style.opacity = '1';
+            document.getElementById('advertiseForm').style.pointerEvents = 'auto';
+            document.getElementById('advertiseForm').style.opacity = '1';
+            document.getElementById('advertiseWarning').style.display = 'none';
+            document.getElementById('adCity').disabled = false;
+            document.getElementById('adRate').disabled = false;
+            document.getElementById('adCredentials').disabled = false;
+            document.getElementById('adCountry').disabled = false;
+            document.querySelector('#advertiseForm button').disabled = false;
+        }, 500);
+        setTimeout(() => showTab('find'), 1500);
+    });
+
+    document.getElementById('advertiseForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        providers.push({
+            id: providers.length + 1,
+            name: currentUser.name,
+            service: document.getElementById('adService').value,
+            country: document.getElementById('adCountry').value,
+            city: document.getElementById('adCity').value,
+            rate: parseFloat(document.getElementById('adRate').value),
+            credentials: document.getElementById('adCredentials').value,
+            rating: 0, sessions: 0, premium: false
+        });
+        saveData();
+        showMessage(`✅ Service listed!`, 'success');
+        document.getElementById('advertiseForm').reset();
+        setTimeout(() => showTab('find'), 1500);
+    });
+
+    function showMessage(msg, type) {
+        const div = document.createElement('div');
+        div.className = 'success-message';
+        div.innerHTML = msg;
+        document.body.appendChild(div);
+        setTimeout(() => div.remove(), 3000);
+    }
+
+    function showTab(tab) {
+        document.getElementById('aiSection').style.display = tab === 'ai' ? 'block' : 'none';
+        document.getElementById('findSection').style.display = tab === 'find' ? 'block' : 'none';
+        document.getElementById('registerSection').style.display = tab === 'register' ? 'block' : 'none';
+        document.getElementById('earningsSection').style.display = tab === 'earnings' ? 'block' : 'none';
+        if (tab === 'find') searchProviders();
+        if (tab === 'earnings' && currentUser) {
+            const userSessions = bookings.filter(b => b.provider === currentUser.name);
+            document.getElementById('totalEarnings').innerHTML = formatPrice(userSessions.reduce((s, b) => s + b.amount, 0));
+            document.getElementById('totalSessionsCount').innerText = userSessions.length;
+        }
+    }
+
+    function populateCountryDropdowns() {
+        const selects = document.querySelectorAll('.country-select');
+        selects.forEach(select => {
+            if (select.options.length <= 1) {
+                select.innerHTML = '<option value="">Select Country</option>';
+                countriesWithCurrencies.forEach(c => {
+                    const option = document.createElement('option');
+                    option.value = c.name;
+                    option.textContent = `${c.flag} ${c.name}`;
+                    select.appendChild(option);
+                });
+            }
+        });
+    }
+
+    // Initialize
+    populateCountryDropdowns();
+    const countryFilter = document.getElementById('countryFilter');
+    if (countryFilter) {
+        countriesWithCurrencies.forEach(c => {
+            const option = document.createElement('option');
+            option.value = c.name;
+            option.textContent = `${c.flag} ${c.name}`;
+            countryFilter.appendChild(option);
+        });
+    }
+
+    window.showTab = showTab;
+    window.searchProviders = searchProviders;
+    window.openBooking = openBooking;
+    window.closeBookingModal = closeBookingModal;
+    window.processBooking = processBooking;
+    window.requestWithdrawal = requestWithdrawal;
+    window.changeCurrency = changeCurrency;
+    window.runAIAssessment = runAIAssessment;
+    window.runMentalHealthAssessment = runMentalHealthAssessment;
+    window.submitAssessment = submitAssessment;
+    window.showWellnessChatbot = showWellnessChatbot;
+    window.closeChatbot = closeChatbot;
+    window.closeAssessment = closeAssessment;
+    window.sendChatMessage = sendChatMessage;
+    window.getPersonalizedRecommendations = getPersonalizedRecommendations;
+
+    updateStats();
+    searchProviders();
+    console.log('🤖 Wellness Global - AI Features Active!');
+    console.log('AI: Mental Health Assessment, Wellness Chatbot, Smart Matching');
+</script>
+</body>
+</html>
